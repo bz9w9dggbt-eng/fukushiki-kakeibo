@@ -1,0 +1,32 @@
+# iPhoneホーム画面に追加するための公開手順（無料のGitHub Pages）
+
+このアプリは静的ファイルだけで動作します。GitHub PagesでHTTPS公開できます。
+
+## 事前準備
+- GitHubアカウント（無料）
+- ダウンロードした「複式簿記_家計簿アプリ一式.zip」を展開
+
+## 公開手順
+1. GitHubにサインインし、右上の「＋」→「New repository」を選択。
+2. Repository nameを `kakeibo-app` などにする。
+3. Publicを選択し、Create repository。
+4. 「Add file」→「Upload files」を選び、ZIPを展開した中のファイル（index.html、manifest.webmanifest、sw.js、icon-192.png、icon-512.png、README.txt）をすべてアップロード。
+   - ZIPファイルそのものではなく、中身のファイルをアップロードしてください。
+   - index.htmlがリポジトリ直下にある状態にしてください。
+5. 「Settings」→「Pages」を開く。
+6. Build and deploymentで「Deploy from a branch」を選択。
+7. Branchを「main」、フォルダを「/(root)」にしてSave。
+8. 数分待ち、表示された `https://ユーザー名.github.io/kakeibo-app/` をSafariで開く。
+
+## iPhoneのホーム画面に追加
+1. Safariで公開URLを開く。
+2. 共有ボタンをタップ。
+3. 「ホーム画面に追加」を選択。
+4. 名前を「複式家計簿」にして追加。
+
+## 大切な注意
+- 公開リポジトリにはアプリのプログラムだけを置き、家計の仕訳データやバックアップJSONは絶対にアップロードしないでください。
+- 仕訳データはアプリを開いたSafari内の端末ストレージに保存されます。公開サーバーには送信しません。
+- Safariの履歴・Webサイトデータ削除、端末故障、別ブラウザへの変更などでデータが消える可能性があります。アプリの「設定」から定期的にJSONバックアップを保存してください。
+- GitHub PagesはHTTPS公開ですが、URLを知っている人はアプリ本体を閲覧できます。家計データ自体はサーバーに置かないでください。
+- ホーム画面追加後も、最初の起動時に一度オンライン接続が必要です。Service Workerによるオフライン利用は初回キャッシュ後に可能になります。
